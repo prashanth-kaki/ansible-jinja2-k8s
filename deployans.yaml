@@ -1,0 +1,30 @@
+---
+- name: Deploy Spring Boot to Kubernetes
+  hosts: localhost
+  connection: local
+
+  vars:
+    docker_username: prashanth264k
+    docker_password: prashu@45  # ⚠️ replace
+
+  tasks:
+
+    - name: Build Docker Image
+      command: docker build -t prashanth264k/cseansible .
+
+    - name: Tag Image for Docker Hub
+      command: docker tag prashanth264k/cseansible prashanth264k/cseansible:latest
+
+    - name: Login to Docker Hub
+      command: docker login -u {{ docker_username }} -p {{ docker_password }}
+
+    - name: Push Image to Docker Hub
+      command: docker push prashanth264k/cseansible:latest
+    - name: Rollout
+      command: kubectl delete pods --all
+
+    - name: Apply Kubernetes Deployment
+      command: kubectl apply -f k8s/deployment.yaml
+
+    - name: Apply Kubernetes Service
+      command: kubectl apply -f k8s/service.yaml

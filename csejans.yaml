@@ -1,0 +1,21 @@
+---
+- name: Jinja2 Demo
+  hosts: localhost
+  connection: local
+
+  vars:
+    name: anushu
+    base_image: openjdk:17
+    install_command: mvn clean package
+    run_command: java -jar target/*.jar
+
+  tasks:
+    - name: Generate hello file
+      template:
+        src: cse.j2
+        dest: /tmp/hello.txt
+
+    - name: Generate Dockerfile
+      template:
+        src: Dockerfile.j2
+        dest: ./Dockerfile

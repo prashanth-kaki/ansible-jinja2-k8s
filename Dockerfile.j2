@@ -1,0 +1,9 @@
+FROM {{ base_image }}
+
+WORKDIR /app
+
+COPY . /app
+
+RUN {{ install_command }}
+
+CMD ["{{ run_command }}"]
